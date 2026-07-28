@@ -2,9 +2,11 @@ const mineflayer = require('mineflayer');
 
 function createBot() {
   const bot = mineflayer.createBot({
-    host: 'SouguerCraft.aternos.me', // 
+    host: 'SouguerCraft.aternos.me', //
     port: 43463,                         // 
-    username: 'AFK_Bot_247'              // 
+    username: 'Zinta',
+    version: '1.21.11',                  //
+    checkTimeoutInterval: 60 * 1000
   });
 
   bot.on('spawn', () => {
@@ -17,7 +19,7 @@ function createBot() {
   });
 
   bot.on('error', (err) => {
-    console.log('Error:', err);
+    console.log('Error:', err.message);
   });
 }
 
