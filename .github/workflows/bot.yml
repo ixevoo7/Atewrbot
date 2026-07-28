@@ -1,0 +1,24 @@
+name: Minecraft AFK Bot
+
+on:
+  workflow_dispatch: # يتيح لك تشغيل وإيقاف البوت بضغطة زر
+  schedule:
+    - cron: '0 */6 * * *' # يعيد تشغيل البوت كل 6 ساعات لضمان استمراره
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Bot
+        run: node index.js
